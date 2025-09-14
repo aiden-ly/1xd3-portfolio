@@ -1,0 +1,135 @@
+<!doctype html>
+<!--
+Name: Aiden Ly
+Exercise 1 + 2 for Lab 7.1
+Feb 24, 2025
+-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Aiden - Guessing Game</title>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        #title {
+            font: 30px Trebuchet MS;
+            font-weight: bold;
+            margin: 0;
+            margin-top: 10px;
+        }
+
+        #info {
+            font: 18px Trebuchet MS;
+        }
+
+
+        #content {
+            text-align: center;
+            background-color: lightcoral;
+            border-radius: 20px;
+            max-width: 500px;
+            padding: 20px;
+            margin: auto;
+            margin-top: 10px;
+        }
+
+        #guess, #submit{
+            margin-top: 20px;
+            width: 70%;
+            height: 30px;
+        }
+
+
+    </style>
+
+    <script>
+        class GuessingGame {
+            constructor(answer = Math.floor(Math.random() * 50 + 1), guesses = 0) {
+                this.answer = answer;
+                this.guesses = guesses;
+            }
+
+            guess(userGuess) {
+                this.guesses += 1;
+                if (parseInt(userGuess) === this.answer) {
+                    return true;
+                }
+                return false;
+            }
+
+        }
+
+
+        window.addEventListener("load", function (event){
+            let guessbox = document.getElementById("guess");
+            let submit = document.getElementById("submit");
+            let info = document.getElementById("info");
+            
+            let game;
+            if (localStorage.getItem("game")) {
+                let savedGame = JSON.parse(localStorage.game);
+                game = new GuessingGame(savedGame.answer, savedGame.guesses);
+            } else {
+                game = new GuessingGame();
+            }
+
+            info.innerHTML = "Guesses: " + game.guesses;
+            
+
+            guessbox.addEventListener("input", function (event) {
+                if (this.value === "" || isNaN(this.value)) {
+                    submit.disabled = true;
+                } else {
+                    submit.disabled = false;
+                }
+            });
+
+
+            submit.addEventListener("click", function (event){
+                if (guessbox.value < 1 || guessbox.value > 50) {
+                    info.innerHTML = "Out of range! Guesses: " + game.guesses;
+                    return;
+                }
+
+                let result = game.guess(guessbox.value);
+                if (result) {
+                    info.innerHTML = "Congrats! You got the answer in " + game.guesses + " guess(es).";
+                    game = new GuessingGame;
+                    localStorage.game = JSON.stringify(game);
+                }
+                else {
+                    if (game.guesses === 10) {
+                        info.innerHTML = "Game over. 10 incorrect guesses have been made. The answer was: " + game.answer;
+                        game = new GuessingGame;
+                        localStorage.game = JSON.stringify(game);
+                    }
+                    else if (guessbox.value > game.answer) {
+                        info.innerHTML = "Too high! Guesses: " + game.guesses;
+                        localStorage.game = JSON.stringify(game);
+                    }
+                    else if (guessbox.value < game.answer){
+                        info.innerHTML = "Too low! Guesses: " + game.guesses;
+                        localStorage.game = JSON.stringify(game);
+                    }
+                }
+                
+
+            });
+            
+        });
+    </script>
+</head>
+
+<body>
+    <div id="content">
+        <p id="title">Guessing Game (with Classes)</p>
+        <input id="guess" min="1" max="50" type="number" placeholder="Enter number (1-50)">
+        <input id="submit" type="button" value="Guess" disabled>
+        <p id="info"></p>
+    </div>
+</body>
+
+</html>

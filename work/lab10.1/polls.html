@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aiden - SQL Polls</title>
+    <style>
+        body {
+            background-color: lightblue;
+        }
+        input, select {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <form action="polls.php" method="POST">
+        <input type="number" name="poll_id" placeholder="Poll ID">
+        <select name="vote" id="vote">
+            <option value="vote1">Option 1</option>
+            <option value="vote2">Option 2</option>
+            <option value="vote3">Option 3</option>
+            <option value="vote4">Option 4</option>
+        </select>
+        <input type="submit">
+    </form>
+</body>
+</html>

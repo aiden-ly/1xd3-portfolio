@@ -1,0 +1,43 @@
+Aiden Ly - COMPSCI 1XD3 Lab 10.1 Chapter 35 SQL Exercises
+
+
+SELECT:
+
+1. SELECT * FROM orderdetails;
+
+2. SELECT * FROM `orderdetails` WHERE OrderID=10281;
+
+3. SELECT ProductID FROM `orderdetails` WHERE Quantity>90 ORDER BY ProductID DESC;
+
+4. SELECT ProductID FROM orderdetails ORDER BY Quantity DESC LIMIT 1;
+
+
+
+INSERT:
+
+1. INSERT INTO employees (FirstName, LastName, BirthDate, Notes) VALUES ('Amy', 'Smith', '1969-11-02 00:00:00', 'Has a B.A. in Basket Weaving from University of South Southwestern Ontario');
+
+2. SELECT * FROM employees WHERE EmployeeID=11;
+
+
+UPDATE:
+
+1. SELECT SupplierID FROM suppliers WHERE SupplierName='Bigfoot Breweries';
+
+2. UPDATE suppliers SET ContactName='Mary Shelley', Phone='(503) 555-4242' WHERE SupplierID=16;
+
+3. SELECT * FROM suppliers WHERE SupplierID=16;
+
+4. UPDATE orderdetails SET Quantity=Quantity+10;
+
+5. UPDATE products SET Price=Price*0.5 WHERE Price>10;
+
+
+DELETE:
+
+1. SELECT * FROM products WHERE Price<=10;
+
+2. DELETE FROM products WHERE Price<=10;
+
+3. SELECT * FROM products where Price>10;
+SELECT * FROM products where Price<=10;

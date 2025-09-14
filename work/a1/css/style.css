@@ -1,0 +1,188 @@
+/* 
+    Author: Aiden Ly
+    Date: February 2nd, 2025
+*/
+
+html, body {
+    height: 100%;
+    background-color: rgb(10, 3, 59);
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.content {
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    width: auto;
+    height: 70%;
+}
+
+.single {
+    border: 3px solid white;
+    border-radius: 10px;
+    width: 25%;
+    align-items: center;
+    margin-left: 30px;
+    margin-top: 10px;
+    background-color: rgb(10, 3, 59);
+    padding: 10px;
+    
+}
+
+.single img {
+    width: 100%;
+    height: 40%;
+    margin-bottom: 10px;
+}
+
+.biglink {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.smalllink {
+    font-size: 14px;
+}
+
+
+
+.grid {
+    border: 3px solid white;
+    border-radius: 10px;
+    width: 65%;
+    margin-right: 30px;
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    background-color: rgb(10, 3, 59);
+    padding: 5px;
+}
+
+.object {
+    padding: 10px;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.object img {
+    width: 90%;
+    height: 60%;
+    margin-bottom: 10px;
+}
+
+.objecttext {
+    width: 100%;
+}
+
+.objecttext a {
+    display: block; 
+    margin-bottom: 8px;
+}
+
+
+
+@media (max-width: 1024px) {
+    .content {
+        height: auto;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .single {
+        width: 92%;
+        display: flex;
+        flex-direction: row; 
+        align-items: center;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .single img {
+        width: 50%;
+        height: 150px;
+        margin-right: 20px; 
+    }
+
+    .objecttext {
+        width: 100%; 
+        text-align: left;
+    }
+
+    .grid {
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        padding-left: 12%;
+        padding-right: 12%;
+        margin-top: 30px;
+        width: 74%;
+        grid-template-columns: repeat(2, 1fr); 
+    }
+
+    .object {
+        width: 100%;
+        margin: 0;
+    }
+
+    .desktoponly {
+        display: none;
+    }
+}
+
+
+@media (max-width: 480px) {
+    html, body {
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        background-color: rgb(37, 184, 81);
+        overflow-x: hidden;
+    }
+    
+
+    .single {
+        background-color: rgb(37, 184, 81);
+        padding-left: 40px;
+        margin-bottom: 30px;
+        border: 0;
+    }
+
+    .grid {
+        background-color: rgb(37, 184, 81);
+        border: 0;
+        grid-template-columns: repeat(1, 1fr); 
+        width: 90%;
+    }
+
+    .object {
+        width: 100%;
+        display: flex;
+        flex-direction: row; 
+        align-items: center;
+    }
+
+    .object img {
+        width: 20%;
+        height: 100px;
+        margin-right: 20px;
+    }
+
+    .objecttext {
+        width: 60%; 
+        text-align: left;
+    }
+
+    #description {
+        display: none;
+    }
+
+    .desktoponly {
+        display: none;
+    }
+
+    .tabletonly {
+        display: none;
+    }
+
+}

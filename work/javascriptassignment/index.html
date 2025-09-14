@@ -1,0 +1,77 @@
+<!doctype html>
+<!--
+Name: Aiden Ly
+Student #: 400570383
+Date Created: February 5th, 2025
+
+This is the HTML page for my game, Trivia Trouble. 
+-->
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Aiden - JavaScript Assignment</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <div id="content">
+        <div id="intro">
+            <h1>Trivia Trouble!</h1>
+            
+            <p>
+                Name:
+                <input id="name" type="text" size="40" placeholder="Your name here!">
+            </p>
+
+            <p>
+                Age:
+                <input id="age" type="number" size="10" placeholder="Age here!">
+            </p>
+
+            <p>
+                Favourite Colour #1:
+                <input id="color1" type="color">
+                <hint>(click on me to choose!)</hint>
+            </p>
+
+            <p>
+                Favourite Colour #2:
+                <input id="color2" type="color">
+            </p>
+            
+            <input id="start" type="button" value="Start!" disabled>
+        </div>
+
+        <div id="main">
+            <h1 id="greet">Welcome, (placeholder)!</h1>
+            <p id="result">Get 5 points to win! Enter the answer in the box below!</p>
+            
+            
+            <div id="beforewin">
+                
+                <h1 id="questiontext">Question here</h1>
+
+                <input id="userinput" type="text" size="50">
+                <input id="submitanswer" type="button" value="Submit" disabled>
+                
+
+                <h1 id="feedback">Correct!</h1>
+
+                <div id="counters">
+                    <p id="wins">Wins: 0</p>
+                    <p id="points">Points: 0</p>
+                </div>
+            </div>
+            <input id="playagain" type="button" value="Restart">
+
+        </div>
+    </div>
+
+   
+
+    </div>
+</body>
+
+</html>

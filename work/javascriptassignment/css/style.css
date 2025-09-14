@@ -1,0 +1,143 @@
+/*
+Name: Aiden Ly
+Student #: 400570383
+Date Created: February 5th, 2025
+
+This is the CSS for the game.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow: hidden;
+    height: 100%;
+}
+
+body {
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    background-image: linear-gradient(rgb(80, 124, 255), rgb(0, 31, 66));
+    background-size: cover;
+}
+
+#content {
+    filter: drop-shadow(10px 15px 20px #000);
+    color: black;
+    border: 3px solid black;
+    border-radius: 20px;
+    background-color: rgb(255, 255, 255);
+    width: 500px;
+    padding: 20px;
+    margin: auto;
+    margin-top: 200px;
+}
+
+
+#main {
+    display: none;
+    text-align: center;
+}
+
+#main p {
+    margin-bottom: 10px;
+}
+
+#counters {
+    margin-top: 80px;
+}
+
+#main #wins {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+}
+
+#main #points {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+#feedback {
+    display: none;
+    color: green;
+    margin-top: 30px;
+}
+
+
+h1 {
+    text-align: center;
+}
+
+#intro p {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+#counters {
+    
+}
+
+
+hint {
+    font-size: 12px;
+}
+
+
+input {
+    border: 1px solid black;
+    border-radius: 10px;
+    margin-top: 20px;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+input[type="color"] {
+    padding: 6px;
+}
+
+input[type="button"] {
+    display: block;
+    margin: 20px auto 0 auto; /* Center the button horizontally */
+    color: black;
+    font-family: Trebuchet MS;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 10px;
+    width: 80px;
+    border: 2px solid black;
+    border-radius: 20px;
+    background: white;
+    transition: 0.3s;
+}
+
+input:hover {
+    background: #adadad;
+}
+
+input[type="button"]:hover {
+    color: white;
+    background: black;
+}
+
+input[type="button"]:disabled {
+    background: grey;
+    color: darkgrey;
+    cursor: not-allowed;
+    border: 2px solid grey;
+}
+
+#playagain {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    #content {
+        margin-top: 100px;
+        width: 90%;
+        height: 500px;
+    }
+}
